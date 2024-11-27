@@ -161,6 +161,80 @@ http://your-domain.com/..
 
 ---
 
+### 4. **Order Routes**
+
+#### **Place a New Order**
+- **Endpoint**: `POST /api/orders`
+- **Headers**:
+    ```json
+    {
+        "Authorization": "Bearer <token>"
+    }
+    ```
+- **Body (JSON)**:
+    ```json
+    {
+        "shipping_address_id": 1,
+        "billing_address_id": 1,
+        "total_amount": 120.50,
+        "shipping_amount": 10.00,
+        "tax_amount": 5.00,
+        "discount_amount": 2.50,
+        "notes": "Please leave the package at the front door."
+    }
+    ```
+- **Expected Response**:
+    ```json
+    {
+        "id": 1,
+        "order_number": "123e4567-e89b-12d3-a456-426614174000",
+        "status": "pending",
+        "total_amount": 120.50,
+        "shipping_amount": 10.00,
+        "tax_amount": 5.00,
+        "discount_amount": 2.50,
+        "payment_status": "pending",
+        "payment_method": null,
+        "notes": "Please leave the package at the front door.",
+        "shipping_address_id": 1,
+        "billing_address_id": 1,
+        "created_at": "2024-11-27T10:00:00.000000Z",
+        "updated_at": "2024-11-27T10:00:00.000000Z"
+    }
+    ```
+
+---
+
+#### **List Orders**
+- **Endpoint**: `GET /api/orders`
+- **Headers**:
+    ```json
+    {
+        "Authorization": "Bearer <token>"
+    }
+    ```
+- **Expected Response**:
+    ```json
+    [
+        {
+            "id": 1,
+            "order_number": "123e4567-e89b-12d3-a456-426614174000",
+            "status": "pending",
+            "total_amount": 120.50,
+            "shipping_amount": 10.00,
+            "tax_amount": 5.00,
+            "discount_amount": 2.50,
+            "payment_status": "pending",
+            "shipping_address_id": 1,
+            "billing_address_id": 1,
+            "created_at": "2024-11-27T10:00:00.000000Z",
+            "updated_at": "2024-11-27T10:00:00.000000Z"
+        }
+    ]
+    ```
+
+---
+
 ## **Authorization**
 
 ### **Token-Based Authentication**
